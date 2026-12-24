@@ -22,10 +22,9 @@ jobs:
     steps:
       - name: Fetch and prepare HTML
         run: |
-          curl -fSL --retry 3 --connect-timeout 20 "https://4m5bm40c04kt7.feishu.link/app/app_17mm3nykv1n" -o page.html || curl -fSL --retry 3 --connect-timeout 20 "https://4m5bm40c04kt7.doubao.link/app/app_17mm3nykv1n" -o page.html
-          sed -i 's|<link rel="stylesheet" href="https://miaoda.feishu.cn/[^"]*">||g' page.html
+          curl -fSL --retry 3 --connect-timeout 20 "https://dataloom-emsvuwrf.feishucdn.com/4874517474/bucket_aadlftwcgdgdw/1885451642360867.html?sign=1798110440-2d6831ba99-b4e4eca797dd4dd181619d1d26398113-1d709bda78b97808e71869dd3e00689c" -o site_index.html
           mkdir -p site
-          mv page.html site/index.html
+          mv site_index.html site/index.html
           touch site/.nojekyll
           bytes=$(wc -c < site/index.html)
           echo "Downloaded bytes: $bytes"
